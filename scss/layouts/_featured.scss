@@ -52,6 +52,11 @@
         }
     }
 }
+.slick-prev:before,
+.slick-next:before {
+  color: v.$primary-color; /* Change the color */
+  font-size: 30px; /* Change the size */
+}
 
 @media screen and (max-width : 768px) {
     .featured{

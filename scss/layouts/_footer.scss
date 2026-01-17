@@ -1,0 +1,156 @@
+@use '../abstracts/mixins' as m;
+@use '../abstracts/veriables' as v;
+@import '../layouts/navbar';
+
+footer{
+    width: 100%;
+    background-color: v.$primary-color;
+}
+
+.footer{
+    @include m.flex-box;
+    justify-content: space-between;
+    align-items: start;
+    
+    &-logo {
+        .logo{
+            font-size: v.$font-xl;
+            font-weight: 600;
+            
+            span{
+                color: v.$secondary-text-color;
+            }
+        }
+        .footer-logo-para{
+            color : v.$secondary-text-color;
+            font-size: v.$font-sm;
+            width : 300px;
+            margin-top: 10px;
+        }
+    }
+
+
+    h3{
+        font-size: v.$font-lg;
+        margin-bottom: 10px;
+    }
+    
+    &-links{
+        color: v.$secondary-text-color;
+        
+
+        ul{
+            list-style: none;
+            @include m.flex-box($direction : column);
+            align-items: start;
+            gap : 4px;
+
+            li{
+                cursor: pointer;
+            }
+        }
+    }
+
+    &-news-letter{
+        color: v.$secondary-text-color;
+        @include m.flex-box($direction : column);
+        justify-content: start;
+        align-items: start;
+        gap : 10px;
+
+        .input-box{
+            border: 0.5px solid v.$secondary-text-color;
+            border-radius: 50px;
+            padding : 10px 20px;
+
+            input{
+                background: transparent;
+                border: none;
+                font-size: v.$font-md;
+                margin-left: 10px;
+
+                &:focus{
+                    outline: none;
+                }
+
+                &::placeholder{
+                    color : v.$secondary-text-color;
+                }
+            }
+
+            
+            
+
+        }
+
+        .subscribe-button{
+            border: 2px solid black;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: 600;
+            padding : 10px 20px;
+            background-color: v.$primary-text-color;
+            color: v.$secondary-text-color;
+            font-size: v.$font-md;
+            transition: all linear 0.2s;
+            cursor: pointer;
+
+            &:hover{
+                background-color: v.$secondary-text-color;
+                color : v.$primary-text-color;
+            }
+        }
+
+    }
+}
+
+.sub-footer{
+    padding : 20px;
+    // width: 100%;
+    text-align: center;
+    color: v.$secondary-text-color;
+    border-top: 1px solid rgba(v.$secondary-text-color, 0.4);
+}
+
+@media screen and (max-width : 768px) {
+    
+    
+    .footer{
+        &-logo{
+            .footer-logo-para{
+            width : 200px;
+    }
+        }
+    }
+    
+    
+}
+
+@media screen and (max-width : 600px) {
+    .footer{
+        flex-wrap: wrap;
+        gap : 60px;
+        justify-content: center;
+
+        &-logo{
+            flex : 100%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        &-links{
+            text-align: center;
+            ul{
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        &-news-letter{
+            align-items: center;
+        }
+    }
+}

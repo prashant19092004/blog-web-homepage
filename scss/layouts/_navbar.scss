@@ -30,6 +30,11 @@ header{
         @include m.flex-box;
         gap : 30px;
         font-weight: 500;
+        cursor: pointer;
+
+        li:hover{
+            color: v.$primary-color;
+        }
     }
 
     i{
