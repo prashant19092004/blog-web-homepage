@@ -1,0 +1,50 @@
+@use '../abstracts/veriables' as v;
+@use '../abstracts/mixins' as m;
+
+
+header{
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    color: v.$secondary-text-color;
+}
+
+.navbar{
+    padding-block: 20px !important;
+    @include m.flex-box;
+    justify-content: space-between; 
+
+    .logo{
+        font-size: v.$font-xl;
+        font-weight: 600;
+
+        &-span{
+            color: v.$primary-color;
+        }
+    }
+
+    .nav-links{
+        list-style: none;
+        @include m.flex-box;
+        gap : 30px;
+        font-weight: 500;
+    }
+
+    i{
+        font-size: v.$font-lg;
+        display: none;
+    }
+}
+
+@media screen and (max-width : 768px) {
+    .navbar{
+        .nav-links{
+            display: none;
+        }
+        i{
+            display: block;
+        }
+    }
+}

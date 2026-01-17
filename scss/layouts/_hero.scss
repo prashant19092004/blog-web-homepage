@@ -1,0 +1,71 @@
+@use '../abstracts/veriables' as v;
+@use '../abstracts/mixins' as m;
+
+.hero{
+    width: 100%;
+    height : 90vh;
+    background: url('../../images/hero-pic.jpg') top center no-repeat;
+    background-size: cover;
+    color: v.$secondary-text-color;
+    @include m.flex-box($direction : row);
+    text-align: center;
+    position: relative;
+    
+    &-box{
+        @include m.flex-box($direction : column);
+        z-index: 5;
+        gap : 40px;
+        margin-top: 100px;
+    }
+
+    &-heading{
+        font-size: v.$font-xxl;
+    }
+
+    &-para{
+        width: 60%;
+        font-size: v.$font-sm;
+    }
+
+    &-link-button{
+        font-size: v.$font-xl;
+        color: v.$primary-color;
+        font-weight: 600;
+        text-decoration: none;
+    }
+}
+
+.hero::after{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: v.$overlay-color;
+}
+
+@media screen and (max-width : 768px) {
+    .hero{
+        height: 60vh;
+        
+        &-box{
+            gap : 20px;
+        }
+    };
+}
+
+@media screen and (max-width : 480px) {
+    .hero{
+        height: 35vh;
+
+        &-box{
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        &-para{
+            width: 80%;
+        }
+    }
+}
